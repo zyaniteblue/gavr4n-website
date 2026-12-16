@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="GAVR4N | Official Artist Website">
 <meta name="twitter:description" content="Dark cinematic rock and Darkhouse. Discover the music of GAVR4N.">
 <meta name="twitter:image" content="https://gavr4n.com/gavr4n-desktop-1920.webp">
-<title>GAVR4N | Official Artist Website</title>
+<title>GAVR4N® | Official Artist Website</title>
 
 <style>
 :root{
@@ -559,17 +559,13 @@ footer{
   }
 }
 
-/* FEATURED RELEASE */
-.featured-release{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,60px);align-items:center;padding:clamp(20px,4vw,40px);border:1px solid #79505f;background:radial-gradient(ellipse at top right,#47152480,transparent 70%),#10090f}
-.featured-release .cover{box-shadow:0 0 35px #a71e3b33}
-.featured-release .meta{margin-top:0}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}
-.countdown div{text-align:center;border:1px solid #664050;padding:12px 4px;background:#080508}
-.countdown strong{display:block;font-size:clamp(1.3rem,4vw,2rem);font-variant-numeric:tabular-nums;color:#f2e8e9}
-.countdown small{font-size:.65rem;text-transform:uppercase;color:var(--muted);letter-spacing:.08em}
+/* RELEASE COUNTDOWN */
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:16px 0}
+.countdown div{text-align:center;border:1px solid #664050;padding:8px 2px;background:#080508}
+.countdown strong{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.countdown small{font-size:.58rem;text-transform:uppercase;color:var(--muted)}
 .countdown[hidden]{display:none}
-@media(max-width:768px){.featured-release{grid-template-columns:1fr}}
-
+.card.upcoming{border-color:#c34661;box-shadow:0 0 24px #a71e3b22}
 </style>
 <script type="application/ld+json">
 {
@@ -664,26 +660,7 @@ footer{
     <a class="button" href="https://open.spotify.com/artist/0f9VH5RBLLzLs7QUBqhcgq" target="_blank" rel="noopener noreferrer">
       Listen on Spotify
     </a>
-    <a class="button alt" href="#next-release">Discover the Next Release</a>
-  </div>
-</section>
-
-<section class="section" id="next-release">
-  <div class="featured-release">
-    <img class="cover" src="cover-rise.jpg" alt="Rise of Crimson Moon cover" loading="lazy">
-    <div>
-      <div class="meta" id="rise-status">EP · COMING SOON</div>
-      <h2>Rise of Crimson Moon</h2>
-      <p class="lead">A new chapter in the world of GAVR4N. Four songs exploring identity, belonging and transformation.</p>
-      <p>Release: <time datetime="2026-12-11">December 11, 2026</time></p>
-      <div class="countdown" id="rise-countdown" role="timer" aria-label="Countdown to release">
-        <div><strong id="rise-days">--</strong><small>Days</small></div>
-        <div><strong id="rise-hours">--</strong><small>Hours</small></div>
-        <div><strong id="rise-minutes">--</strong><small>Minutes</small></div>
-        <div><strong id="rise-seconds">--</strong><small>Seconds</small></div>
-      </div>
-      <a class="button" href="https://open.spotify.com/artist/0f9VH5RBLLzLs7QUBqhcgq" target="_blank" rel="noopener noreferrer">Follow on Spotify</a>
-    </div>
+    <a class="button alt" href="#pulse-release">Discover the Next Release</a>
   </div>
 </section>
 
@@ -692,6 +669,27 @@ footer{
   <p class="lead">Original releases and Darkhouse interpretations from the world of GAVR4N.</p>
 
   <div class="grid">
+    <article class="card upcoming" id="pulse-release">
+      <img class="cover" src="cover-pulse.jpeg" alt="Pulse of Crimson Moon – Darkhouse Remixes cover" loading="lazy">
+      <div class="meta" id="pulse-status">EP · COMING SOON</div>
+      <h3>Pulse of Crimson Moon</h3>
+      <p>Four Darkhouse remixes. Dark cinematic energy, haunting strings and hypnotic electronic rhythms.</p>
+      <p>Release: <time datetime="2027-01-08">January 8, 2027</time></p>
+      <div class="countdown" id="pulse-countdown" role="timer" aria-label="Countdown to release">
+        <div><strong id="pulse-days">--</strong><small>Days</small></div>
+        <div><strong id="pulse-hours">--</strong><small>Hours</small></div>
+        <div><strong id="pulse-minutes">--</strong><small>Minutes</small></div>
+        <div><strong id="pulse-seconds">--</strong><small>Seconds</small></div>
+      </div>
+      <a class="button" href="https://open.spotify.com/artist/0f9VH5RBLLzLs7QUBqhcgq" target="_blank" rel="noopener noreferrer">Follow on Spotify</a>
+    </article>
+    <article class="card">
+      <img class="cover" src="cover-rise.jpeg" alt="Rise of Crimson Moon cover" loading="lazy">
+      <div class="meta">EP · DECEMBER 11, 2026</div>
+      <h3>Rise of Crimson Moon</h3>
+      <p>Four songs exploring identity, belonging and transformation.</p>
+    </article>
+
     <article class="card">
       <img class="cover" src="cover-thunder.jpg" alt="Thunder the Crimson Moon cover" loading="lazy">
       <div class="meta">EP · OUT NOW</div>
@@ -826,11 +824,12 @@ footer{
   ♫ SOUND AKTIVIEREN
 </button>
 
-<footer>© 2026 GAVR4N · Official Artist Website</footer>
+<footer>© <span id="copyright-year">2026</span> GAVR4N® · Official Artist Website · All Rights Reserved.</footer>
 
 <script>
 (()=>{
   'use strict';
+  document.getElementById('copyright-year').textContent=new Date().getFullYear();
 
   const portal=document.getElementById('portal');
   const enter=document.getElementById('portal-enter');
@@ -929,23 +928,23 @@ footer{
 
 
   /* RELEASE COUNTDOWN — midnight in Germany (CET) */
-  const riseRelease=Date.parse('2026-12-11T00:00:00+01:00');
-  let riseTimer;
-  function updateRiseCountdown(){
-    const remaining=Math.max(0,Math.ceil((riseRelease-Date.now())/1000));
+  const pulseRelease=Date.parse('2027-01-08T00:00:00+01:00');
+  let pulseTimer;
+  function updatePulseCountdown(){
+    const remaining=Math.max(0,Math.ceil((pulseRelease-Date.now())/1000));
     if(!remaining){
-      document.getElementById('rise-countdown').hidden=true;
-      document.getElementById('rise-status').textContent='EP · RELEASE DATE REACHED';
-      clearInterval(riseTimer);
+      document.getElementById('pulse-countdown').hidden=true;
+      document.getElementById('pulse-status').textContent='EP · RELEASE DATE REACHED';
+      clearInterval(pulseTimer);
       return;
     }
     const values=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];
     ['days','hours','minutes','seconds'].forEach((unit,i)=>{
-      document.getElementById('rise-'+unit).textContent=String(values[i]).padStart(2,'0');
+      document.getElementById('pulse-'+unit).textContent=String(values[i]).padStart(2,'0');
     });
   }
-  riseTimer=setInterval(updateRiseCountdown,1000);
-  updateRiseCountdown();
+  pulseTimer=setInterval(updatePulseCountdown,1000);
+  updatePulseCountdown();
 
   /* CONTACT FORM */
   const form=document.getElementById('contact-form');
