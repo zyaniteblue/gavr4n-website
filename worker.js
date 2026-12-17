@@ -179,7 +179,7 @@ export default {
         const safeSubject = subject.replace(/[\r\n]/g, " ");
 
         const response = await env.EMAIL.send({
-          to: "contact@gavr4n.com",
+          to: "zyaniteblue@gmail.com",
           from: "contact@gavr4n.com",
           subject: `GAVR4N Contact | ${safeSubject}`,
           text: [
