@@ -1,3 +1,4 @@
+
 {
   "name": "gavr4n",
   "compatibility_date": "2026-10-06",
@@ -10,6 +11,12 @@
     {
       "binding": "CONTACT_KV",
       "id": "993d592098754ef7a559be37ff484a4b"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true
     }
   ]
 }
