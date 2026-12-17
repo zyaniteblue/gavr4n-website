@@ -1,3 +1,4 @@
+
 const json = (data, status = 200, headers = {}) =>
   Response.json(data, {
     status,
@@ -167,6 +168,47 @@ export default {
           expirationTtl: 7200
         }
       );
+
+      // Automatische E-Mail-Benachrichtigung
+      // KV-Speicherung bleibt auch bei Versandfehler erhalten
+      try {
+        if (!env.EMAIL) {
+          throw new Error("EMAIL binding unavailable");
+        }
+
+        const safeSubject = subject.replace(/[\r\n]/g, " ");
+
+        const response = await env.EMAIL.send({
+          to: "contact@gavr4n.com",
+          from: "contact@gavr4n.com",
+          subject: `GAVR4N Contact | ${safeSubject}`,
+          text: [
+            "NEW GAVR4N CONTACT MESSAGE",
+            "",
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Subject: ${subject}`,
+            `Date: ${createdAt}`,
+            `Reference: ${id}`,
+            "",
+            "MESSAGE:",
+            message,
+            "",
+            "Sent via www.gavr4n.com"
+          ].join("\n")
+        });
+
+        console.log(
+          "Contact email sent:",
+          response.messageId
+        );
+
+      } catch (emailError) {
+        console.error(
+          "Contact email delivery failed:",
+          emailError
+        );
+      }
 
       return json({
         success: true
